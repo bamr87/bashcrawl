@@ -83,6 +83,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [BASHCRAWL-028](features/features.yml) | Home page with a sandbox terminal | shipped | [`web/src/screens/LandingScreen.tsx`](web/src/screens/LandingScreen.tsx) · [`docs/design-system.md`](docs/design-system.md) | FR14, NFR2 |
 | [BASHCRAWL-029](features/features.yml) | Usage analytics behind explicit consent | shipped | [`web/src/analytics`](web/src/analytics) · [`docs/analytics.md`](docs/analytics.md) | NFR5 |
 | [BASHCRAWL-030](features/features.yml) | Production hosting on Azure Static Web Apps | partial | [`.github/workflows/azure-swa.yml`](.github/workflows/azure-swa.yml) · [`docs/deploy.md`](docs/deploy.md) | NFR6 |
+| [BASHCRAWL-031](features/features.yml) | Bashcrawl as the source of the 3D dungeon crawl | planned | [`scripts`](scripts) · [`PRD.md`](PRD.md) | FR15 |
 
 **Requirement → feature trace**
 
@@ -109,6 +110,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR14 | BASHCRAWL-028 |
 | NFR5 | BASHCRAWL-029 |
 | NFR6 | BASHCRAWL-030 |
+| FR15 | BASHCRAWL-031 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -129,6 +131,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 - FR12: Players can save and restore their game state (BASHCRAWL-018)
 - FR13: The web trainer presents the game as an RPG with a hero, HUD and feedback effects (BASHCRAWL-015, BASHCRAWL-025)
 - FR14: A home page explains the product, lets a visitor run real commands in a sandbox before starting, and leads into the four doors (BASHCRAWL-028)
+- FR15 (planned): Bashcrawl is the source of the 3D dungeon crawl: the content registries export the dungeon in the format the GodotGo engine plays, and the site links to the game hosted on Rewind Arcade (BASHCRAWL-031)
 
 **Non-functional**
 
@@ -149,6 +152,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 ## 7. Roadmap / open questions
 
 - Roadmap beyond v3.x: TBD
+- **Planned — bashcrawl as the source of the 3D dungeon crawl ([BASHCRAWL-031](features/features.yml), FR15).** Three repositories hold parts of one idea and are to be aligned by role: bashcrawl is the **source** (the dungeon and the curriculum), [GodotGo](https://github.com/bamr87/godotgo) is the **engine** (its `games/shellkeep` plays a filesystem dungeon in 3D), and [Rewind Arcade](https://github.com/bamr87/rewind-arcade) is the **distribution** (it hosts the web build). Here that means two things. First, one more projection of the content: the exporter that writes `web/data/*.json` also writes the dungeon in the engine's `shellkeep-dungeon` format, held by a contract test like the others, so the 3D game is generated from the real game just as the web trainer is. Second, a link from the site to the hosted game. Open questions: encounters here are bash scripts, and expressing them as data the engine can run may cover only some of them at first; the exported dungeon is GPL-3.0 like the rest of this repository, so a build that bundles it is a GPL-3.0 work and must be published with its licence and a link to its source; and mission 3 in the constitution names two doors, so a third way to play the same content comes with an amendment when it is built. The cross-repository item is the hub roadmap `FF-NEW:command-line-dungeon-alignment` in [bamr87/bamr87](https://github.com/bamr87/bamr87/tree/main/_data).
 
 ## 8. Links
 

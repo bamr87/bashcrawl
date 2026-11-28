@@ -408,3 +408,12 @@ features:
       - "test/unit/test_swa_config.py"
       - "test/unit/test_verify_deploy.py"
       - "test/integration/test_azure_infra.py"
+  - id: BASHCRAWL-031
+    title: "Bashcrawl as the source of the 3D dungeon crawl"
+    description: "Planned: the exporter writes the dungeon (rooms, scrolls, encounters, quests) in the format GodotGo's games/shellkeep engine plays, from the same registries the web trainer is generated from, with a contract test; and the site links to the 3D game hosted on Rewind Arcade. Bashcrawl is the SOURCE in a three-repository alignment: GodotGo is the engine and Rewind Arcade the distribution. Nothing of the engine is built, bundled or served from this repository; the exported dungeon stays GPL-3.0, and so does any build that bundles it. Hub roadmap FF-NEW:command-line-dungeon-alignment."
+    implemented: false
+    status: planned
+    prd: [FR15]
+    surface: infra
+    link: "scripts"
+    docs: "PRD.md"
