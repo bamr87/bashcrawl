@@ -136,8 +136,9 @@ Place an executable bash script in the room directory:
 
 ```bash
 cat > entrance/my_new_room/guardian << 'SCRIPT'
-#!/bin/bash
-# Guardian encounter — combat type
+#!/usr/bin/env bash
+# (real encounters carry the 14-line "wandered out of bounds" header here;
+#  copy it from entrance/cellar/treasure)
 echo "A stone guardian blocks your path!"
 echo ""
 
@@ -153,6 +154,8 @@ fi
 SCRIPT
 chmod +x entrance/my_new_room/guardian
 ```
+
+Then add the basename (`guardian`) to the `ENCOUNTERS` array in `setup.sh`: `./setup.sh` only runs `chmod +x` on the names listed there, and git does not always preserve the executable bit (for example on Windows checkouts or archive downloads).
 
 ### Step 2: Register the Encounter in encounters.yaml
 
@@ -330,7 +333,8 @@ Write educational content about `chmod` and file permissions following scroll co
 
 ```bash
 cat > entrance/cellar/armoury/forge/anvil << 'SCRIPT'
-#!/bin/bash
+#!/usr/bin/env bash
+# (14-line "wandered out of bounds" header, copied from entrance/cellar/treasure)
 echo "The forge's anvil glows with heat!"
 if echo "$I" | grep -q "sword"; then
     echo "You temper your sword in the flames."
@@ -426,7 +430,8 @@ Before submitting a new room, verify:
 FILESYSTEM:
 ✅ Directory exists under entrance/ (with dot-prefix if hidden)
 ✅ scroll file present with educational content
-✅ Executable scripts have chmod +x
+✅ Executable scripts have chmod +x, and each new basename is in ENCOUNTERS in setup.sh
+✅ Scripts start with #!/usr/bin/env bash and the "wandered out of bounds" header
 ✅ Scripts print "export I=item,$I" for inventory changes
 ✅ Scripts print "export HP=value" for health changes
 
@@ -455,6 +460,8 @@ QUESTS.YAML (if adding a quest):
 
 CROSS-SURFACE COMPATIBILITY:
 ✅ Game plays natively: cd entrance && cat scroll, then navigate to the new room
+✅ Room and its scripts listed in test/datasets/walkthrough.json
+✅ Generated docs refreshed: make generate-contract-docs
 ✅ Registries match the filesystem: make validate-contracts
 ✅ Web bundle builds and validates: make web-test (look at it with make web-dev)
 ✅ YAML files parse without errors: python3 -c "import yaml; yaml.safe_load(open('file'))"

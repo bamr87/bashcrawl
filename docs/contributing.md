@@ -44,11 +44,15 @@ The web app is React + TypeScript in `web/src/` over the classic-script engine i
 
 ### New Room
 
-1. Create directory: `mkdir -p entrance/path/to/.newroom`
+1. Create directory: `mkdir -p entrance/path/to/.newroom` (dot-prefixed if it is unlocked by an encounter)
 2. Add `scroll` file matching the [format standard](advanced.md#scroll-format-standards)
-3. Add encounters (treasure, potion, etc.) with `chmod +x`
+3. Add encounters (treasure, potion, etc.) with `chmod +x`, and add each new encounter basename to `ENCOUNTERS` in `setup.sh` — otherwise `./setup.sh` will not make it executable on a fresh clone
 4. Wire unlock in a prerequisite treasure: `mv ../../.newroom ../../newroom 2>/dev/null`
-5. Add reset logic in `lib/reset.sh`
+5. Register the room, its encounters and any new items in `src/help/data/rooms.yaml`, `encounters.yaml` and `items.yaml`, and add the room to `test/datasets/walkthrough.json`
+6. Add reset logic in `lib/reset.sh` if the room can be unlocked
+7. Regenerate and check: `make generate-contract-docs && make validate-contracts && make web-test`
+
+The field-by-field guide is `.github/instructions/rooms.instructions.md`.
 
 ### New Encounter
 
@@ -58,6 +62,7 @@ Follow the [executable template](advanced.md#executable-encounter-template):
 - Story via `cat << EOF` heredocs (plain text, no ANSI)
 - Game state via `export` instructions, `grep` checks, file flags
 - **Never** use `rm`, `mv`, or `perl -i` on tracked game files
+- Add the basename to `ENCOUNTERS` in `setup.sh` if it is new
 
 ### Scroll Content
 
@@ -81,10 +86,11 @@ See `.github/instructions/scrolls.instructions.md` for the full standard. Key ru
 ### Linting
 
 ```bash
-shellcheck setup.sh help.sh lib/*.sh src/help/*.sh
+make lint-shell   # ShellCheck: every *.sh, bin/*, and every bash executable under entrance/ (severity=error)
+make lint         # ShellCheck + yamllint + markdownlint + ruff (scripts/lint.sh all)
 ```
 
-CI runs ShellCheck, yamllint, markdownlint, and game content validation on every PR.
+CI runs `make lint`, `make lint-js` and `npm run lint`, then `make validate-contracts`, `make test`, `make test-js` and `make web-test`, on every PR.
 
 ## Runtime Boundary Checklist
 
@@ -101,6 +107,6 @@ When implementing a feature, confirm these before opening a PR:
 
 1. Fork the repo and create a feature branch
 2. Run `bash lib/reset.sh` and play through your changes
-3. Run `shellcheck` on modified shell scripts
+3. Run `make lint` and `make validate-contracts test` (and `make web-test` if content or `web/` changed)
 4. Submit PR against `main` with a description of changes
 5. CI must pass before merge
