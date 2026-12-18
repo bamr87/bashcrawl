@@ -1,0 +1,96 @@
+# ============================================================================
+# Bashcrawl learning resources — src/help/data/resources.yaml
+#
+# The editorial half of the learning-resource catalogue that sibling sites
+# (IT-Journey first) link to as resources for their own topics. The facts come
+# from where they already live; this file only names what to publish:
+#
+#   doors   — the web trainer's four doors (ids must be in MODES,
+#             web/src/app/modes.ts); the URL is the site plus `#/<id>`.
+#   guides  — the documents worth reading on their own; the title is the
+#             document's H1 and the summary its `>` line, so a guide's words
+#             are edited in the guide, never here.
+#
+# Courses come from courses/<id>/ and arcade games from GAMES in
+# web/assets/js/arcade.js. scripts/generate_contract_docs.py joins all of it
+# into docs/generated/learning-resources.json (`make generate-contract-docs`);
+# `make validate-contracts` fails when that file is stale or an entry here
+# names a door or a document that does not exist.
+#
+# Ids are STABLE: other sites link to them, so never rename or reuse one.
+# ============================================================================
+
+# Where the web trainer is served. GitHub Pages until the custom domain goes
+# live (docs/deploy.md); change this one line when it does.
+site: "https://bamr87.github.io/bashcrawl/"
+repo: "https://github.com/bamr87/bashcrawl"
+branch: main
+
+doors:
+  - id: learn
+    title: "Learn"
+    summary: "Guided courses beside an emulated shell: read a lesson on the left, type the real commands on the right, and the lesson checks them as you go."
+  - id: story
+    title: "Story"
+    summary: "The dungeon crawl itself: rooms are directories, scrolls are lessons and every encounter is won with a real command."
+  - id: arcade
+    title: "Practice Arcade"
+    summary: "Timed mini-games on the same emulator: Path Navigator, grep/find Hunt, Pipe Puzzle, Command Flash and the Vim Catacombs."
+  - id: reference
+    title: "Reference"
+    summary: "Searchable cheatsheets and a glossary for every command the dungeon teaches."
+
+# audience: learn (players and learners) | author (people who write rooms and
+# courses) | build (people who build on the engine and the site).
+guides:
+  - id: getting-started
+    path: docs/getting-started.md
+    audience: learn
+  - id: gameplay
+    path: docs/gameplay.md
+    audience: learn
+  - id: walkthrough
+    path: docs/walkthrough.md
+    audience: learn
+  - id: advanced
+    path: docs/advanced.md
+    audience: learn
+  - id: help-system
+    path: src/help/README.md
+    audience: learn
+  - id: contributing
+    path: docs/contributing.md
+    audience: author
+  - id: authoring-courses
+    path: docs/authoring-courses.md
+    audience: author
+  - id: rules
+    path: docs/schemas/rules.v1.md
+    audience: author
+  - id: platform
+    path: docs/PLATFORM.md
+    audience: build
+  - id: architecture
+    path: docs/ARCHITECTURE.md
+    audience: build
+  - id: termforge
+    path: termforge/README.md
+    audience: build
+  - id: termforge-apps
+    path: docs/termforge/authoring-apps.md
+    audience: build
+  - id: telnet-host
+    path: docs/termforge/telnet-host.md
+    audience: build
+  - id: ascii-motion
+    path: docs/termforge/ascii-motion.md
+    audience: build
+  - id: design-system
+    path: docs/design-system.md
+    audience: build
+  - id: analytics
+    path: docs/analytics.md
+    audience: build
+  - id: deploy
+    path: docs/deploy.md
+    audience: build

@@ -108,3 +108,5 @@ make validate-contracts            # ids, levels, rule structure, requires
 node --test termforge/test/courses.test.js   # every lesson winnable, none free
 bin/bashcrawl courses              # see it in the catalogue
 ```
+
+Then run `make generate-contract-docs` and commit `docs/generated/`: it rewrites the [course catalogue](generated/courses.md) and the [learning-resource catalogue](generated/learning-resources.json), the file sibling sites such as IT-Journey read to link to your course by its `id` ([contract](schemas/learning-resources.v1.md)). The `id` is the link, so never rename a course once it has shipped.

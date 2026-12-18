@@ -107,6 +107,7 @@ make generate-contract-docs                     # rewrite docs/generated/ (--che
 |---|---|---|
 | Rooms, scrolls, encounters | `entrance/` + `src/help/data/*.yaml` | `web/data/*.json`, `docs/generated/` |
 | Courses and lessons | `courses/<id>/` — see [docs/authoring-courses.md](docs/authoring-courses.md) | `web/data/courses.json` |
+| Learning resources other sites link to (doors, guides) | `src/help/data/resources.yaml` — see [docs/schemas/learning-resources.v1.md](docs/schemas/learning-resources.v1.md) | `docs/generated/learning-resources.json` |
 | Badges, ranks, bestiary, trials, skills, review cards | `src/help/data/progression.yaml` (badges are TermForge rules) | JS literals |
 | Emulator kernel + platform services | `termforge/core/` (dual-mode, brand-neutral) | `web/assets/js/vendor/termforge/` |
 | Game features (arena, daily, …) | `web/assets/js/plugins/<id>.js` + `GAME_PLUGINS` in `runtime.js` + a `<script>` in `web/index.html` | a second copy of a command |

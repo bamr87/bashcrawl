@@ -1,0 +1,595 @@
+{
+  "schema": "bashcrawl-learning-resources/v1",
+  "generated_by": "make generate-contract-docs (scripts/generate_contract_docs.py) from src/help/data/resources.yaml, courses/ and web/assets/js/arcade.js; do not edit by hand",
+  "name": "Bashcrawl",
+  "summary": "Learn real terminal skills by playing a fantasy dungeon crawl in your shell or in a free browser trainer.",
+  "license": "GPL-3.0-only",
+  "site": "https://bamr87.github.io/bashcrawl/",
+  "repo": "https://github.com/bamr87/bashcrawl",
+  "doors": [
+    {
+      "id": "learn",
+      "title": "Learn",
+      "summary": "Guided courses beside an emulated shell: read a lesson on the left, type the real commands on the right, and the lesson checks them as you go.",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn"
+    },
+    {
+      "id": "story",
+      "title": "Story",
+      "summary": "The dungeon crawl itself: rooms are directories, scrolls are lessons and every encounter is won with a real command.",
+      "url": "https://bamr87.github.io/bashcrawl/#/story"
+    },
+    {
+      "id": "arcade",
+      "title": "Practice Arcade",
+      "summary": "Timed mini-games on the same emulator: Path Navigator, grep/find Hunt, Pipe Puzzle, Command Flash and the Vim Catacombs.",
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    },
+    {
+      "id": "reference",
+      "title": "Reference",
+      "summary": "Searchable cheatsheets and a glossary for every command the dungeon teaches.",
+      "url": "https://bamr87.github.io/bashcrawl/#/reference"
+    }
+  ],
+  "courses": [
+    {
+      "id": "navigator",
+      "title": "Finding Your Way",
+      "level": "beginner",
+      "summary": "pwd, ls, cd and paths: move through any filesystem with confidence.",
+      "requires": [],
+      "skills": [
+        "pwd",
+        "ls",
+        "cd",
+        "cat",
+        "tree",
+        "find"
+      ],
+      "lessons": [
+        {
+          "id": "where-am-i",
+          "title": "Where am I?",
+          "teaches": [
+            "pwd",
+            "cd",
+            "absolute paths"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/navigator/01-where-am-i.md"
+        },
+        {
+          "id": "look-around",
+          "title": "Look around",
+          "teaches": [
+            "ls",
+            "ls -a",
+            "ls -F",
+            "hidden files"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/navigator/02-look-around.md"
+        },
+        {
+          "id": "moving",
+          "title": "Moving around",
+          "teaches": [
+            "cd",
+            "relative paths",
+            "..",
+            "cd -"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/navigator/03-moving.md"
+        },
+        {
+          "id": "paths",
+          "title": "Reading from afar",
+          "teaches": [
+            "relative paths",
+            "absolute paths",
+            "cat"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/navigator/04-paths.md"
+        },
+        {
+          "id": "big-picture",
+          "title": "The big picture",
+          "teaches": [
+            "tree",
+            "find"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/navigator/05-big-picture.md"
+        }
+      ],
+      "play": "learn navigator",
+      "lab": "bin/bashcrawl lab navigator",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn",
+      "source": "https://github.com/bamr87/bashcrawl/tree/main/courses/navigator"
+    },
+    {
+      "id": "reading",
+      "title": "Reading the Runes",
+      "level": "beginner",
+      "summary": "cat, head, tail, wc, nl and less: read any file without opening an editor.",
+      "requires": [
+        "navigator"
+      ],
+      "skills": [
+        "cat",
+        "file",
+        "head",
+        "tail",
+        "wc",
+        "nl",
+        "less"
+      ],
+      "lessons": [
+        {
+          "id": "cat-and-file",
+          "title": "Open the scroll",
+          "teaches": [
+            "cat",
+            "file"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/reading/01-cat-and-file.md"
+        },
+        {
+          "id": "head-and-tail",
+          "title": "Just the beginning, just the end",
+          "teaches": [
+            "head",
+            "tail",
+            "-n"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/reading/02-head-and-tail.md"
+        },
+        {
+          "id": "counting",
+          "title": "How big is it?",
+          "teaches": [
+            "wc",
+            "wc -l",
+            "wc -w"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/reading/03-counting.md"
+        },
+        {
+          "id": "numbers-and-pages",
+          "title": "Numbered lines and paging",
+          "teaches": [
+            "nl",
+            "less"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/reading/04-numbers-and-pages.md"
+        }
+      ],
+      "play": "learn reading",
+      "lab": "bin/bashcrawl lab reading",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn",
+      "source": "https://github.com/bamr87/bashcrawl/tree/main/courses/reading"
+    },
+    {
+      "id": "pipelines",
+      "title": "The Pipeline Forge",
+      "level": "intermediate",
+      "summary": "grep, sort, uniq, cut and the | that joins them: answer real questions about real data.",
+      "requires": [
+        "reading"
+      ],
+      "skills": [
+        "grep",
+        "sort",
+        "uniq",
+        "cut",
+        "wc",
+        "head"
+      ],
+      "lessons": [
+        {
+          "id": "grep",
+          "title": "Searching with grep",
+          "teaches": [
+            "grep",
+            "grep -c",
+            "grep -v",
+            "grep -i"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/01-grep.md"
+        },
+        {
+          "id": "first-pipe",
+          "title": "Your first pipe",
+          "teaches": [
+            "pipes",
+            "|",
+            "wc -l",
+            "head"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/02-first-pipe.md"
+        },
+        {
+          "id": "sort-and-uniq",
+          "title": "Sorting and counting",
+          "teaches": [
+            "sort",
+            "uniq",
+            "uniq -c"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/03-sort-and-uniq.md"
+        },
+        {
+          "id": "cut",
+          "title": "Columns with cut",
+          "teaches": [
+            "cut",
+            "-d",
+            "-f",
+            "CSV"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/04-cut.md"
+        },
+        {
+          "id": "redirect",
+          "title": "Saving your work",
+          "teaches": [
+            ">",
+            ">>",
+            "redirection"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/05-redirect.md"
+        },
+        {
+          "id": "the-guild-report",
+          "title": "Capstone: the guild report",
+          "teaches": [
+            "pipelines",
+            "sort -rn",
+            "head -n 1"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/pipelines/06-the-guild-report.md"
+        }
+      ],
+      "play": "learn pipelines",
+      "lab": "bin/bashcrawl lab pipelines",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn",
+      "source": "https://github.com/bamr87/bashcrawl/tree/main/courses/pipelines"
+    },
+    {
+      "id": "workshop",
+      "title": "The Artificer's Workshop",
+      "level": "intermediate",
+      "summary": "mkdir, touch, cp, mv, rm and chmod: create, organise and protect files.",
+      "requires": [
+        "navigator"
+      ],
+      "skills": [
+        "mkdir",
+        "touch",
+        "cp",
+        "mv",
+        "rm",
+        "chmod",
+        "ls",
+        "echo",
+        "cat"
+      ],
+      "lessons": [
+        {
+          "id": "make",
+          "title": "Making things",
+          "teaches": [
+            "mkdir",
+            "touch"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/workshop/01-make.md"
+        },
+        {
+          "id": "copy-and-move",
+          "title": "Copying and moving",
+          "teaches": [
+            "cp",
+            "mv",
+            "renaming"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/workshop/02-copy-and-move.md"
+        },
+        {
+          "id": "remove",
+          "title": "Removing things",
+          "teaches": [
+            "rm"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/workshop/03-remove.md"
+        },
+        {
+          "id": "permissions",
+          "title": "Making it executable",
+          "teaches": [
+            "chmod",
+            "chmod +x",
+            "ls -F",
+            "permissions"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/workshop/04-permissions.md"
+        },
+        {
+          "id": "write",
+          "title": "Writing files from the shell",
+          "teaches": [
+            "echo",
+            ">",
+            ">>",
+            "cat"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/workshop/05-write.md"
+        }
+      ],
+      "play": "learn workshop",
+      "lab": "bin/bashcrawl lab workshop",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn",
+      "source": "https://github.com/bamr87/bashcrawl/tree/main/courses/workshop"
+    },
+    {
+      "id": "shell-craft",
+      "title": "Words of Power",
+      "level": "advanced",
+      "summary": "Variables, arithmetic, aliases, globs, quoting and history: make the shell work for you.",
+      "requires": [
+        "pipelines",
+        "workshop"
+      ],
+      "skills": [
+        "export",
+        "echo",
+        "env",
+        "let",
+        "alias",
+        "history",
+        "find"
+      ],
+      "lessons": [
+        {
+          "id": "variables",
+          "title": "Variables",
+          "teaches": [
+            "export",
+            "$VAR",
+            "env"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/shell-craft/01-variables.md"
+        },
+        {
+          "id": "arithmetic",
+          "title": "Arithmetic",
+          "teaches": [
+            "let",
+            "numbers"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/shell-craft/02-arithmetic.md"
+        },
+        {
+          "id": "aliases",
+          "title": "Aliases",
+          "teaches": [
+            "alias",
+            "shortcuts"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/shell-craft/03-aliases.md"
+        },
+        {
+          "id": "globs-and-quotes",
+          "title": "Globs and quotes",
+          "teaches": [
+            "globbing",
+            "*",
+            "quoting",
+            "find -name"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/shell-craft/04-globs-and-quotes.md"
+        },
+        {
+          "id": "history",
+          "title": "History never forgets",
+          "teaches": [
+            "history",
+            "redirection"
+          ],
+          "source": "https://github.com/bamr87/bashcrawl/blob/main/courses/shell-craft/05-history.md"
+        }
+      ],
+      "play": "learn shell-craft",
+      "lab": "bin/bashcrawl lab shell-craft",
+      "url": "https://bamr87.github.io/bashcrawl/#/learn",
+      "source": "https://github.com/bamr87/bashcrawl/tree/main/courses/shell-craft"
+    }
+  ],
+  "arcade": [
+    {
+      "id": "pathnav",
+      "title": "Path Navigator",
+      "icon": "🧭",
+      "summary": "Race through the real dungeon to a target room.",
+      "concepts": [
+        "cd",
+        "ls",
+        "tree",
+        "pwd",
+        "paths"
+      ],
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    },
+    {
+      "id": "hunt",
+      "title": "grep/find Hunt",
+      "icon": "🔍",
+      "summary": "One file carries the sigil. Track it down.",
+      "concepts": [
+        "grep",
+        "find",
+        "flags",
+        "hidden files"
+      ],
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    },
+    {
+      "id": "pipes",
+      "title": "Pipe Puzzle",
+      "icon": "🔗",
+      "summary": "Forge a pipeline that turns INPUT into TARGET.",
+      "concepts": [
+        "pipes",
+        "sort",
+        "uniq",
+        "grep",
+        "cut",
+        "tr",
+        "sed"
+      ],
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    },
+    {
+      "id": "flash",
+      "title": "Command Flash",
+      "icon": "⚡",
+      "summary": "Rapid-fire drills: type the command for the task.",
+      "concepts": [
+        "recall",
+        "all categories"
+      ],
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    },
+    {
+      "id": "vim",
+      "title": "Vim Catacombs",
+      "icon": "⌨",
+      "summary": "Walk the catacombs with h j k l — every vim key you learn is a spell.",
+      "concepts": [
+        "vim",
+        "motions",
+        "operators",
+        "insert mode"
+      ],
+      "url": "https://bamr87.github.io/bashcrawl/#/arcade"
+    }
+  ],
+  "guides": [
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "summary": "Install and start playing: clone and play, Binder or a macOS download, the web trainer, the help system, resetting the game and the playtest harness.",
+      "audience": "learn",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/getting-started.md"
+    },
+    {
+      "id": "gameplay",
+      "title": "Gameplay Guide",
+      "summary": "The game's mechanics: core commands, room progression, inventory, health, encounters, hidden rooms, combat and game state.",
+      "audience": "learn",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/gameplay.md"
+    },
+    {
+      "id": "walkthrough",
+      "title": "Bashcrawl: Complete Walkthrough",
+      "summary": "Every path, puzzle and command in the dungeon, quest by quest: a complete guide to learning real UNIX commands by exploring the catacombs, solving puzzles and defeating monsters from the command line.",
+      "audience": "learn",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/walkthrough.md"
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced Topics",
+      "summary": "Hidden areas, the full dungeon map, scroll format standards, the executable encounter template and agent playtesting, for players and authors going deeper.",
+      "audience": "learn",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/advanced.md"
+    },
+    {
+      "id": "help-system",
+      "title": "Bashcrawl Help System",
+      "summary": "The bash help engine: its scripts, how to run it, and how it works out where the player is and what to suggest next.",
+      "audience": "learn",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/src/help/README.md"
+    },
+    {
+      "id": "contributing",
+      "title": "Contributing",
+      "summary": "How to report issues, set up a development checkout, add rooms, encounters and scrolls, follow the code standards, and open a pull request.",
+      "audience": "author",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/contributing.md"
+    },
+    {
+      "id": "authoring-courses",
+      "title": "Authoring Courses",
+      "summary": "Write a course without JavaScript: Markdown lessons with rule objectives in their frontmatter, a lab of practice files, and how to check your work.",
+      "audience": "author",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/authoring-courses.md"
+    },
+    {
+      "id": "rules",
+      "title": "Rules v1",
+      "summary": "The normative contract for TermForge rules — declarative predicates over a session that let content say when something is true, as data.",
+      "audience": "author",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/schemas/rules.v1.md"
+    },
+    {
+      "id": "platform",
+      "title": "The Bashcrawl Platform",
+      "summary": "The platform's five layers, the learning loop, how its patterns align with bashOS and chui, how to extend it, and the contracts that keep it honest.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/PLATFORM.md"
+    },
+    {
+      "id": "architecture",
+      "title": "Bashcrawl architecture",
+      "summary": "The component map behind AGENTS.md: where every part of the dungeon, the TermForge framework, the game engine, the React web app and the tooling lives, what each owns, and the web app's design rules.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "termforge",
+      "title": "TermForge",
+      "summary": "TermForge in brief — the zero-dependency terminal framework behind every surface — with the commands to try its hosts and links to the full docs.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/termforge/README.md"
+    },
+    {
+      "id": "termforge-apps",
+      "title": "Authoring TermForge Apps",
+      "summary": "Build your own terminal tool on TermForge: the App descriptor, command packs, worlds, plugins, hooks, branding and registering it with the hosts.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/termforge/authoring-apps.md"
+    },
+    {
+      "id": "telnet-host",
+      "title": "TermForge Telnet Host",
+      "summary": "Serve the game or any TermForge app over lightweight telnet/TCP: flags, negotiated and raw modes, the session model, hub mode and the security posture.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/termforge/telnet-host.md"
+    },
+    {
+      "id": "ascii-motion",
+      "title": "ASCII Motion in TermForge",
+      "summary": "How every picture is an ASCII Motion file: where the art lives, how to change or add one, the motion CLI, and what plays where.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/termforge/ascii-motion.md"
+    },
+    {
+      "id": "design-system",
+      "title": "Design system",
+      "summary": "The web trainer's visual language: the principles, the tokens, the primitives every screen is built from, and the rules that keep them consistent.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/design-system.md"
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics and privacy",
+      "summary": "What the web trainer measures, what it never does, how consent works and how to audit all of it: the public counterpart of web/src/analytics/.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/analytics.md"
+    },
+    {
+      "id": "deploy",
+      "title": "Deploying the web trainer",
+      "summary": "The runbook for production on Azure Static Web Apps: the one-time bootstrap, the secrets and variables by exact name, the first deploy, attaching the custom domain, rollback, the Standard plan, and where the security headers come from.",
+      "audience": "build",
+      "url": "https://github.com/bamr87/bashcrawl/blob/main/docs/deploy.md"
+    }
+  ]
+}
