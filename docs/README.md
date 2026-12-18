@@ -55,6 +55,7 @@ New to the game? Read [getting-started.md](getting-started.md), then [gameplay.m
 | --- | --- |
 | [`docs/schemas/content-registries.v1.md`](schemas/content-registries.v1.md) | The minimum fields `rooms.yaml`, `encounters.yaml` and `quests.yaml` must carry for the shell and Python runtimes, and how CI enforces them. |
 | [`docs/schemas/events.v1.md`](schemas/events.v1.md) | The normative contract for TermForge typed events: the event shape, delivery rules, every type and how events relate to the HUD's state diff. |
+| [`docs/schemas/learning-resources.v1.md`](schemas/learning-resources.v1.md) | The contract for docs/generated/learning-resources.json: the catalogue of Bashcrawl's courses, arcade games, web doors and guides that other sites, IT-Journey first, show as resources beside their own topics. |
 | [`docs/schemas/plugin.v1.md`](schemas/plugin.v1.md) | The normative contract for TermForge plugins: the descriptor, its lifecycle, the rules for plugins in `termforge/core/`, and validation. |
 | [`docs/schemas/rules.v1.md`](schemas/rules.v1.md) | The normative contract for TermForge rules — declarative predicates over a session that let content say when something is true, as data. |
 | [`docs/schemas/terminal-protocol.v2.md`](schemas/terminal-protocol.v2.md) | The normative contract for the TermForge Line protocol (v2): the record every command handler, frontend and fixture exchanges, its display kinds and control actions. |

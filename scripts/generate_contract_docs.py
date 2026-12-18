@@ -7,6 +7,10 @@ launcher's own ``bashcrawl help`` text are the single sources
 of truth; these pages are projections of them, so they are written here and
 never by hand (fleet docs framework UPS-DOC-05).
 
+One projection is for other sites rather than readers here:
+learning-resources.json, the catalogue of courses, arcade games, doors and
+guides (src/help/data/resources.yaml) that IT-Journey links to by stable id.
+
   python3 scripts/generate_contract_docs.py           rewrite every page
   python3 scripts/generate_contract_docs.py --check   exit 1 if a page is stale
 
@@ -17,6 +21,7 @@ runs the second.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -237,8 +242,178 @@ def _render_courses() -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+RESOURCES_SCHEMA = "bashcrawl-learning-resources/v1"
+AUDIENCES = ("learn", "author", "build")
+_MODES = re.compile(r"export const MODES = \[([^\]]*)\]")
+_GAME = re.compile(
+    r'id: "(?P<id>[a-z][a-z0-9-]*)",\s*title: "(?P<title>[^"]+)",\s*icon: "(?P<icon>[^"]*)",'
+    r'\s*tagline: "(?P<tagline>[^"]+)",\s*concepts: \[(?P<concepts>[^\]]*)\]'
+)
+_QUOTED = re.compile(r'"([^"]*)"')
+_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+
+
+def _plain(text: str) -> str:
+    """Markdown summary -> plain text: other sites render it, so no relative links."""
+    return _MD_LINK.sub(r"\1", text).replace("**", "").replace("`", "").strip()
+
+
+def _doc_head(path: Path) -> tuple[str, str]:
+    """A document's H1 and its `>` summary, the two lines docs/README.md indexes."""
+    title, summary = "", []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not title:
+            if line.startswith("# "):
+                title = line[2:].strip()
+            continue
+        if line.startswith(">"):
+            summary.append(line[1:].strip())
+        elif summary or line.strip():
+            break
+    rel = path.relative_to(ROOT).as_posix()
+    if not title or not summary:
+        raise ValueError(f"{rel}: a guide needs an H1 and a `>` summary line under it")
+    return title, _plain(" ".join(summary))
+
+
+def _unique(entries: list[dict[str, Any]], kind: str) -> None:
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("id"):
+            raise ValueError(f"resources.yaml: every {kind} needs an id")
+        if entry["id"] in seen:
+            raise ValueError(f"resources.yaml: duplicate {kind} id '{entry['id']}'")
+        seen.add(entry["id"])
+
+
+def build_learning_resources(registry: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The catalogue sibling sites link to: doors, courses, arcade games and guides.
+
+    Every entry carries a stable ``id`` and absolute URLs, so a consumer such
+    as IT-Journey can show it beside its own topics without knowing this
+    repository's layout.
+    """
+    reg = registry if registry is not None else _load_yaml("resources.yaml")
+    site = str(reg.get("site", "")).rstrip("/") + "/"
+    repo = str(reg.get("repo", "")).rstrip("/")
+    if not site.startswith("https://") or not repo.startswith("https://"):
+        raise ValueError("resources.yaml: site and repo must be https URLs")
+    branch = reg.get("branch", "main")
+    blob, tree = f"{repo}/blob/{branch}/", f"{repo}/tree/{branch}/"
+
+    modes_match = _MODES.search((ROOT / "web/src/app/modes.ts").read_text(encoding="utf-8"))
+    modes = _QUOTED.findall(modes_match.group(1)) if modes_match else []
+    door_specs = reg.get("doors") or []
+    _unique(door_specs, "door")
+    doors = []
+    for spec in door_specs:
+        if spec["id"] not in modes:
+            raise ValueError(
+                f"resources.yaml: door '{spec['id']}' is not a mode in web/src/app/modes.ts"
+            )
+        doors.append(
+            {
+                "id": spec["id"],
+                "title": spec["title"],
+                "summary": spec["summary"],
+                "url": f"{site}#/{spec['id']}",
+            }
+        )
+
+    courses = []
+    for c in course_loader.build_bundle(ROOT)["courses"]:
+        course_dir = ROOT / "courses" / c["id"]
+        files = sorted(p.name for p in course_dir.glob("*.md") if p.name != "course.md")
+        if len(files) != len(c["lessons"]):
+            raise ValueError(f"courses/{c['id']}: lesson files and lessons disagree")
+        courses.append(
+            {
+                "id": c["id"],
+                "title": c["title"],
+                "level": c["level"],
+                "summary": _plain(c["summary"]),
+                "requires": c["requires"],
+                "skills": c["skills"],
+                "lessons": [
+                    {
+                        "id": lesson["id"],
+                        "title": lesson["title"],
+                        "teaches": lesson["teaches"],
+                        "source": f"{blob}courses/{c['id']}/{name}",
+                    }
+                    for lesson, name in zip(c["lessons"], files)
+                ],
+                "play": f"learn {c['id']}",
+                "lab": f"bin/bashcrawl lab {c['id']}",
+                "url": f"{site}#/learn",
+                "source": f"{tree}courses/{c['id']}",
+            }
+        )
+
+    games = [
+        {
+            "id": m["id"],
+            "title": m["title"],
+            "icon": m["icon"],
+            "summary": m["tagline"],
+            "concepts": _QUOTED.findall(m["concepts"]),
+            "url": f"{site}#/arcade",
+        }
+        for m in _GAME.finditer((ROOT / "web/assets/js/arcade.js").read_text(encoding="utf-8"))
+    ]
+    if not games:
+        raise ValueError("web/assets/js/arcade.js: no arcade game definitions found")
+
+    guide_specs = reg.get("guides") or []
+    _unique(guide_specs, "guide")
+    guides = []
+    for spec in guide_specs:
+        path = ROOT / str(spec.get("path", ""))
+        if not spec.get("path") or not path.is_file():
+            raise ValueError(
+                f"resources.yaml: guide '{spec['id']}' names a missing file '{spec.get('path')}'"
+            )
+        if spec.get("audience") not in AUDIENCES:
+            raise ValueError(
+                f"resources.yaml: guide '{spec['id']}' audience must be one of"
+                f" {', '.join(AUDIENCES)}"
+            )
+        title, summary = _doc_head(path)
+        guides.append(
+            {
+                "id": spec["id"],
+                "title": title,
+                "summary": summary,
+                "audience": spec["audience"],
+                "url": f"{blob}{spec['path']}",
+            }
+        )
+
+    return {
+        "schema": RESOURCES_SCHEMA,
+        "generated_by": f"{REGEN} (scripts/generate_contract_docs.py) from"
+        " src/help/data/resources.yaml, courses/ and web/assets/js/arcade.js;"
+        " do not edit by hand",
+        "name": "Bashcrawl",
+        "summary": "Learn real terminal skills by playing a fantasy dungeon crawl in your shell"
+        " or in a free browser trainer.",
+        "license": "GPL-3.0-only",
+        "site": site,
+        "repo": repo,
+        "doors": doors,
+        "courses": courses,
+        "arcade": games,
+        "guides": guides,
+    }
+
+
+def _render_learning_resources() -> str:
+    return json.dumps(build_learning_resources(), indent=2, ensure_ascii=False) + "\n"
+
+
 PAGES = {
     "courses.md": "Course Catalogue",
+    "learning-resources.json": "Learning resources catalogue (JSON, for sites such as IT-Journey)",
     "launcher.md": "Launcher Commands",
     "make-targets.md": "Make Targets",
     "motion.md": "Motion Clips and Art",
@@ -263,6 +438,7 @@ def build() -> dict[str, str]:
     return {
         "README.md": _render_index(),
         "courses.md": _render_courses(),
+        "learning-resources.json": _render_learning_resources(),
         "launcher.md": _render_launcher(),
         "make-targets.md": _render_make_targets(),
         "motion.md": _render_motion(_load_yaml("motion.yaml")),

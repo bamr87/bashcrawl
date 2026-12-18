@@ -84,6 +84,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [BASHCRAWL-029](features/features.yml) | Usage analytics behind explicit consent | shipped | [`web/src/analytics`](web/src/analytics) · [`docs/analytics.md`](docs/analytics.md) | NFR5 |
 | [BASHCRAWL-030](features/features.yml) | Production hosting on Azure Static Web Apps | partial | [`.github/workflows/azure-swa.yml`](.github/workflows/azure-swa.yml) · [`docs/deploy.md`](docs/deploy.md) | NFR6 |
 | [BASHCRAWL-031](features/features.yml) | Bashcrawl as the source of the 3D dungeon crawl | planned | [`scripts`](scripts) · [`PRD.md`](PRD.md) | FR15 |
+| [BASHCRAWL-032](features/features.yml) | Learning-resource catalogue for sibling sites | shipped | [`docs/generated/learning-resources.json`](docs/generated/learning-resources.json) · [`docs/schemas/learning-resources.v1.md`](docs/schemas/learning-resources.v1.md) | FR16 |
 
 **Requirement → feature trace**
 
@@ -111,6 +112,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | NFR5 | BASHCRAWL-029 |
 | NFR6 | BASHCRAWL-030 |
 | FR15 | BASHCRAWL-031 |
+| FR16 | BASHCRAWL-032 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -132,6 +134,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 - FR13: The web trainer presents the game as an RPG with a hero, HUD and feedback effects (BASHCRAWL-015, BASHCRAWL-025)
 - FR14: A home page explains the product, lets a visitor run real commands in a sandbox before starting, and leads into the four doors (BASHCRAWL-028)
 - FR15 (planned): Bashcrawl is the source of the 3D dungeon crawl: the content registries export the dungeon in the format the GodotGo engine plays, and the site links to the game hosted on Rewind Arcade (BASHCRAWL-031)
+- FR16: The courses, arcade games, web doors and guides are published as a machine-readable catalogue with stable ids, so sibling sites such as IT-Journey can link to them as resources for their own topics (BASHCRAWL-032)
 
 **Non-functional**
 
