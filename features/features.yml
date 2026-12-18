@@ -346,8 +346,8 @@ features:
   - id: BASHCRAWL-027
     title: "Missions in constitution §1"
     description: "Three product missions under one direction statement, ratified through amendment 0003."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     prd: ["§1.1"]
     surface: docs
     docs: "docs/constitution.md"
@@ -416,4 +416,42 @@ features:
     prd: [FR15]
     surface: infra
     link: "scripts"
+    docs: "PRD.md"
+  - id: BASHCRAWL-032
+    title: "Educator class kit"
+    description: >-
+      Planned: a shareable class link (#/learn?pack=...) that selects courses and labs from the course
+      registry, and a local progress report (JSON or QR, plus `bin/bashcrawl report`) a learner hands to
+      a teacher. No accounts and no server; nothing leaves the browser unless the learner shares it.
+      Issue #167.
+    implemented: false
+    status: planned
+    prd: [FR16]
+    surface: ui
+    link: "courses"
+    docs: "PRD.md"
+  - id: BASHCRAWL-033
+    title: "Localised content"
+    description: >-
+      Planned: scrolls, courses, registries and the web trainer's UI in more than one language, starting
+      with one. Translations live beside the English source (`lang:` variants), the exporter writes
+      `web/data/LANG/`, English is the fallback, commands stay the real commands, and a contract test
+      keeps every translation's objectives and rule ids in step with the source. Issue #168.
+    implemented: false
+    status: planned
+    prd: [FR17]
+    surface: content
+    link: "src/help/data"
+    docs: "PRD.md"
+  - id: BASHCRAWL-034
+    title: "Zero-setup terminal play"
+    description: >-
+      Planned: every release attaches a one-file, bash 3.2-safe self-extracting `bashcrawl.sh` (with its
+      SHA-256) that unpacks the classic dungeon without git, and the repository ships a dev container
+      with an Open in Codespaces badge. Issue #169.
+    implemented: false
+    status: planned
+    prd: [FR18]
+    surface: cli
+    link: ".github/workflows/release.yml"
     docs: "PRD.md"

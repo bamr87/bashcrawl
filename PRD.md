@@ -79,11 +79,14 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [BASHCRAWL-024](features/features.yml) | AI playtest harness | shipped | [`src/playtest`](src/playtest) · [`README.md`](README.md) | FR11 |
 | [BASHCRAWL-025](features/features.yml) | Effects layer and chiptune SFX | shipped | [`web/src/fx`](web/src/fx) · [`AGENTS.md`](AGENTS.md) | FR13 |
 | [BASHCRAWL-026](features/features.yml) | Feedback widget | shipped | [`web/src/chrome/Feedback.tsx`](web/src/chrome/Feedback.tsx) · [`README.md`](README.md) | TBD |
-| [BASHCRAWL-027](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [BASHCRAWL-027](features/features.yml) | Missions in constitution §1 | shipped | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
 | [BASHCRAWL-028](features/features.yml) | Home page with a sandbox terminal | shipped | [`web/src/screens/LandingScreen.tsx`](web/src/screens/LandingScreen.tsx) · [`docs/design-system.md`](docs/design-system.md) | FR14, NFR2 |
 | [BASHCRAWL-029](features/features.yml) | Usage analytics behind explicit consent | shipped | [`web/src/analytics`](web/src/analytics) · [`docs/analytics.md`](docs/analytics.md) | NFR5 |
 | [BASHCRAWL-030](features/features.yml) | Production hosting on Azure Static Web Apps | partial | [`.github/workflows/azure-swa.yml`](.github/workflows/azure-swa.yml) · [`docs/deploy.md`](docs/deploy.md) | NFR6 |
 | [BASHCRAWL-031](features/features.yml) | Bashcrawl as the source of the 3D dungeon crawl | planned | [`scripts`](scripts) · [`PRD.md`](PRD.md) | FR15 |
+| [BASHCRAWL-032](features/features.yml) | Educator class kit | planned | [`courses`](courses) · [`PRD.md`](PRD.md) | FR16 |
+| [BASHCRAWL-033](features/features.yml) | Localised content | planned | [`src/help/data`](src/help/data) · [`PRD.md`](PRD.md) | FR17 |
+| [BASHCRAWL-034](features/features.yml) | Zero-setup terminal play | planned | [`.github/workflows/release.yml`](.github/workflows/release.yml) · [`PRD.md`](PRD.md) | FR18 |
 
 **Requirement → feature trace**
 
@@ -111,6 +114,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | NFR5 | BASHCRAWL-029 |
 | NFR6 | BASHCRAWL-030 |
 | FR15 | BASHCRAWL-031 |
+| FR16 | BASHCRAWL-032 |
+| FR17 | BASHCRAWL-033 |
+| FR18 | BASHCRAWL-034 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -132,6 +138,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 - FR13: The web trainer presents the game as an RPG with a hero, HUD and feedback effects (BASHCRAWL-015, BASHCRAWL-025)
 - FR14: A home page explains the product, lets a visitor run real commands in a sandbox before starting, and leads into the four doors (BASHCRAWL-028)
 - FR15 (planned): Bashcrawl is the source of the 3D dungeon crawl: the content registries export the dungeon in the format the GodotGo engine plays, and the site links to the game hosted on Rewind Arcade (BASHCRAWL-031)
+- FR16 (planned): Educators can hand a class a link that selects courses and labs, and learners can export a local progress report to share with a teacher, with no account and nothing sent by the app (BASHCRAWL-032)
+- FR17 (planned): Lessons, scrolls and the web trainer's interface are available in more than one language, generated from the same registries, with English as the fallback and every translation held to the same lesson contracts (BASHCRAWL-033)
+- FR18 (planned): A learner with only a terminal can play the classic dungeon without git: each release attaches a one-file download that unpacks it on bash 3.2, and the repository opens in a dev container (BASHCRAWL-034)
 
 **Non-functional**
 
