@@ -455,3 +455,63 @@ features:
     surface: cli
     link: ".github/workflows/release.yml"
     docs: "PRD.md"
+  # BASHCRAWL-035 and FR19 were used by closed, unmerged PR #173 (learning-resource catalogue),
+  # so they are not reused; the LPIC-1 entries below start at BASHCRAWL-036 / FR20.
+  - id: BASHCRAWL-036
+    title: "TermForge POSIX BRE/ERE grep conformance"
+    description: >-
+      Planned: grep in termforge/core matches POSIX basic and extended regular expressions the way
+      GNU grep does, with -i, -v, -n, -c, -o, -E, -F, -w, -r/-R, -l and -A/-B/-C, proven by a
+      conformance suite replayed against real GNU grep. Required before any LPIC-1 game grades
+      answers; the golden-transcript changes are deliberate and reviewed as such.
+    implemented: false
+    status: planned
+    prd: [FR20]
+    surface: cli
+    link: "termforge/core/packs/posix.js"
+    docs: "docs/adr/0004-lpic1-game-engine.md"
+  - id: BASHCRAWL-037
+    title: "Sigil Storm: LPIC-1 grep and regex game"
+    description: >-
+      Planned: a fast-paced grep and regex game for LPIC-1 103.7 (with 103.2 and 103.8). Log lines
+      fall like invaders, each wave sets an exam-style task, and the player types a real grep
+      command with live match highlighting, a BRE/ERE badge, combos and a shield. One deterministic
+      headless game core in TermForge drives a terminal TUI renderer and a React renderer in the
+      web trainer's Practice Arcade.
+    implemented: false
+    status: planned
+    prd: [FR20]
+    surface: ui
+    link: "termforge"
+    docs: "docs/adr/0004-lpic1-game-engine.md"
+  - id: BASHCRAWL-038
+    title: "bashcrawl-challenges/1 LPIC-1 challenge schema and export"
+    description: >-
+      Planned: a versioned LPIC-1 challenge schema, bashcrawl-challenges/1, authored in the content
+      registries under src/help/data and exported as JSON for the terminal game, the web arcade and
+      GodotGo's Shellkeep 3D game. Each challenge's reference solutions are replayed against real
+      GNU grep, and a contract test holds the export like the other projections.
+    implemented: false
+    status: planned
+    prd: [FR20]
+    surface: content
+    link: "src/help/data"
+    docs: "docs/adr/0004-lpic1-game-engine.md"
+  - id: BASHCRAWL-039
+    title: "LPIC-1 interactive certification campaign"
+    description: >-
+      Planned: a separate filesystem-first quest for LPIC-1 (v5.0, exams 101-500 and 102-500) in its
+      own top-level world root, campaigns/lpic1/, organised into exam wings and one room per
+      objective. Each room's scroll is concise study material, and its files and bash 3.2
+      executable scripts are hands-on puzzles, labs and exercises over real log, config and data
+      artifacts. It is played in a real terminal (cd, cat scroll, ./lab) and, as a selectable
+      quest, in TermForge and the web trainer, with its own reset and save slice, so the classic
+      entrance/ dungeon, its save keys and its golden transcripts stay untouched. Rooms tag their
+      LPIC-1 objectives and link to the matching bashcrawl-challenges/1 challenges and arcade
+      games (Sigil Storm for 103.7 grep and regex).
+    implemented: false
+    status: planned
+    prd: [FR21]
+    surface: content
+    link: "campaigns/lpic1"
+    docs: "docs/adr/0004-lpic1-game-engine.md"
