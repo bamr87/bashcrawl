@@ -497,3 +497,21 @@ features:
     surface: content
     link: "src/help/data"
     docs: "docs/adr/0004-lpic1-game-engine.md"
+  - id: BASHCRAWL-039
+    title: "LPIC-1 interactive certification campaign"
+    description: >-
+      Planned: a separate filesystem-first quest for LPIC-1 (v5.0, exams 101-500 and 102-500) in its
+      own top-level world root, campaigns/lpic1/, organised into exam wings and one room per
+      objective. Each room's scroll is concise study material, and its files and bash 3.2
+      executable scripts are hands-on puzzles, labs and exercises over real log, config and data
+      artifacts. It is played in a real terminal (cd, cat scroll, ./lab) and, as a selectable
+      quest, in TermForge and the web trainer, with its own reset and save slice, so the classic
+      entrance/ dungeon, its save keys and its golden transcripts stay untouched. Rooms tag their
+      LPIC-1 objectives and link to the matching bashcrawl-challenges/1 challenges and arcade
+      games (Sigil Storm for 103.7 grep and regex).
+    implemented: false
+    status: planned
+    prd: [FR21]
+    surface: content
+    link: "campaigns/lpic1"
+    docs: "docs/adr/0004-lpic1-game-engine.md"
