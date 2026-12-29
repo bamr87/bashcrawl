@@ -87,6 +87,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [BASHCRAWL-032](features/features.yml) | Educator class kit | planned | [`courses`](courses) · [`PRD.md`](PRD.md) | FR16 |
 | [BASHCRAWL-033](features/features.yml) | Localised content | planned | [`src/help/data`](src/help/data) · [`PRD.md`](PRD.md) | FR17 |
 | [BASHCRAWL-034](features/features.yml) | Zero-setup terminal play | planned | [`.github/workflows/release.yml`](.github/workflows/release.yml) · [`PRD.md`](PRD.md) | FR18 |
+| [BASHCRAWL-036](features/features.yml) | TermForge POSIX BRE/ERE grep conformance | planned | [`termforge/core/packs/posix.js`](termforge/core/packs/posix.js) · [`docs/adr/0004-lpic1-game-engine.md`](docs/adr/0004-lpic1-game-engine.md) | FR20 |
+| [BASHCRAWL-037](features/features.yml) | Sigil Storm: LPIC-1 grep and regex game | planned | [`termforge`](termforge) · [`docs/adr/0004-lpic1-game-engine.md`](docs/adr/0004-lpic1-game-engine.md) | FR20 |
+| [BASHCRAWL-038](features/features.yml) | bashcrawl-challenges/1 LPIC-1 challenge schema and export | planned | [`src/help/data`](src/help/data) · [`docs/adr/0004-lpic1-game-engine.md`](docs/adr/0004-lpic1-game-engine.md) | FR20 |
 
 **Requirement → feature trace**
 
@@ -117,6 +120,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR16 | BASHCRAWL-032 |
 | FR17 | BASHCRAWL-033 |
 | FR18 | BASHCRAWL-034 |
+| FR20 | BASHCRAWL-036, BASHCRAWL-037, BASHCRAWL-038 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -141,6 +145,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 - FR16 (planned): Educators can hand a class a link that selects courses and labs, and learners can export a local progress report to share with a teacher, with no account and nothing sent by the app (BASHCRAWL-032)
 - FR17 (planned): Lessons, scrolls and the web trainer's interface are available in more than one language, generated from the same registries, with English as the fallback and every translation held to the same lesson contracts (BASHCRAWL-033)
 - FR18 (planned): A learner with only a terminal can play the classic dungeon without git: each release attaches a one-file download that unpacks it on bash 3.2, and the repository opens in a dev container (BASHCRAWL-034)
+- FR20 (planned): Learners preparing for LPIC-1 can practise its objectives in fast-paced arcade games, starting with a grep and regex game (Sigil Storm, LPIC-1 103.7 with 103.2 and 103.8) that runs in a terminal TUI and in the web trainer's Practice Arcade from one shared headless TermForge core and grades real commands with POSIX BRE/ERE semantics checked against GNU grep; the challenges come from one versioned schema, `bashcrawl-challenges/1`, exported as JSON that the terminal game, the web arcade and GodotGo's Shellkeep 3D game can consume (BASHCRAWL-036, BASHCRAWL-037, BASHCRAWL-038)
 
 **Non-functional**
 
